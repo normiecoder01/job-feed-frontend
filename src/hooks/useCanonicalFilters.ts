@@ -5,7 +5,7 @@ import type { JobFilters } from "../types/job";
  * Canonical URL query parameter sequence:
  *   1. city
  *   2. q
- *   3. fresher_only (omitted when false, which is default)
+ *   3. fresher_only (omitted when true, which is default)
  *   4. page (omitted when 1)
  */
 const PARAM_ORDER = ["city", "q", "fresher_only", "page"] as const;
@@ -18,8 +18,8 @@ export function buildCanonicalSearch(filters: JobFilters): string {
       params.set("city", filters.city.trim());
     } else if (key === "q" && filters.q.trim()) {
       params.set("q", filters.q.trim());
-    } else if (key === "fresher_only" && filters.fresherOnly) {
-      params.set("fresher_only", "true");
+    } else if (key === "fresher_only" && !filters.fresherOnly) {
+      params.set("fresher_only", "false");
     } else if (key === "page" && filters.page > 1) {
       params.set("page", String(filters.page));
     }
@@ -38,7 +38,7 @@ function parseSearch(search: string): JobFilters {
   return {
     city: (params.get("city") ?? "").trim(),
     q: (params.get("q") ?? "").trim(),
-    fresherOnly: fresherParam === "true",
+    fresherOnly: fresherParam !== "false",
     page,
   };
 }
@@ -119,7 +119,7 @@ export function useCanonicalFilters() {
   );
 
   const resetFilters = useCallback(() => {
-    const next: JobFilters = { city: "", q: "", fresherOnly: false, page: 1 };
+    const next: JobFilters = { city: "", q: "", fresherOnly: true, page: 1 };
     setFilters(next);
     syncUrl(next);
   }, [syncUrl]);

@@ -94,7 +94,7 @@ export default function App() {
   }, [jobs, safePage]);
 
   const hasActiveFilters = Boolean(
-    filters.city || filters.q || filters.fresherOnly
+    filters.city || filters.q || !filters.fresherOnly
   );
 
   return (

@@ -23,7 +23,7 @@ export async function fetchJobs({
   const params = new URLSearchParams();
   if (city?.trim()) params.set("city", city.trim());
   if (q?.trim()) params.set("q", q.trim());
-  if (fresherOnly) params.set("fresher_only", "true");
+  params.set("fresher_only", String(fresherOnly));
 
   const query = params.toString();
   const url = `${getApiBase()}/jobs${query ? `?${query}` : ""}`;
